@@ -31,9 +31,17 @@ public class BSBFDeDuplicator implements ProbabilisticDeDuplicator, Serializable
     private transient SplittableRandom random;
 
     public BSBFDeDuplicator(long numBits, int numHashFunctions) {
-        this(numBits, numHashFunctions, bloomFilters(numBits, numHashFunctions), 0D);
+        this(numBits, numHashFunctions, generateRandomSeed(numBits, numHashFunctions));
     }
 
+    public BSBFDeDuplicator(long numBits, int numHashFunctions, long randomSeed) {
+        this.numBits = numBits;
+        this.numHashFunctions = numHashFunctions;
+        this.bloomFilters = bloomFilters(numBits, numHashFunctions);
+        this.reportedDuplicateProbability = 0D;
+        this.hashBuffer = new int[this.bloomFilters.length];
+        this.random = new SplittableRandom(randomSeed);
+    }
     BSBFDeDuplicator(
             long numBits,
             int numHashFunctions,

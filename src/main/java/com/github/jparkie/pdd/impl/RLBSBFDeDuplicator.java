@@ -31,7 +31,16 @@ public class RLBSBFDeDuplicator implements ProbabilisticDeDuplicator, Serializab
     private transient SplittableRandom random;
 
     public RLBSBFDeDuplicator(long numBits, int numHashFunctions) {
-        this(numBits, numHashFunctions, bloomFilters(numBits, numHashFunctions), 0D);
+        this(numBits, numHashFunctions, generateRandomSeed(numBits, numHashFunctions));
+    }
+
+    public RLBSBFDeDuplicator(long numBits, int numHashFunctions, long randomSeed) {
+        this.numBits = numBits;
+        this.numHashFunctions = numHashFunctions;
+        this.bloomFilters = bloomFilters(numBits, numHashFunctions);
+        this.reportedDuplicateProbability = 0D;
+        this.hashBuffer = new int[this.bloomFilters.length];
+        this.random = new SplittableRandom(randomSeed);
     }
 
     RLBSBFDeDuplicator(
